@@ -1,0 +1,107 @@
+/* index.css */
+
+body {
+  margin: 0;
+  font-family: 'IBM Plex Sans', sans-serif; /* Ensure this font is loaded in your project */
+  background-color: #121212; /* Dark background for dark mode */
+  color: #E0E0E0; /* Light gray text for better readability */
+}
+
+h1, h2, h3, h4, h5, h6 {
+  margin: 16px 0;
+  color: #2a83d1; /* Blue color for headings (Quiz App) */
+}
+
+a {
+  color: #ece8f1; /* Light purple for links */
+  text-decoration: none; /* Remove underline */
+}
+
+a:hover {
+  text-decoration: underline; /* Underline on hover for better visibility */
+}
+
+button {
+  padding: 10px 20px;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  background-color: #136fbe; /* Blue color for buttons */
+  color: white;
+  font-size: 16px;
+  transition: background-color 0.3s ease; /* Smooth transition for hover effect */
+}
+
+button:hover {
+  background-color: #4e84c2; /* Darker shade for hover */
+}
+
+input, textarea {
+  padding: 10px;
+  border: 1px solid #444; /* Slightly lighter border for inputs */
+  border-radius: 4px;
+  background-color: #222; /* Dark background for inputs */
+  color: #E0E0E0; /* Light gray text for inputs */
+}
+
+input:focus, textarea:focus {
+  border-color: #136fbe; /* Change border color on focus */
+  outline: none; /* Remove default outline */
+}
+
+.container {
+  max-width: 800px; /* Limit the width of main container */
+  margin: auto; /* Center the container */
+  padding: 20px; /* Add padding */
+}
+
+footer {
+  margin-top: 20px;
+  text-align: center; /* Center footer text */
+  color: #B0BEC5; /* Light gray for footer text */
+}
+.app-header {
+  display: flex;
+  justify-content: space-between; /* Space between title and logout button */
+  align-items: center; /* Center items vertically */
+  padding: 20px 40px; /* Add padding for better appearance */
+  background-color: #404040; /* Background color for the header */
+  color: white; /* Text color */
+}
+.app-title {
+  flex: 1; /* Allow title to take available space */
+  text-align: center; /* Center the title */
+  font-size: 40px; /* Adjust as necessary */
+}
+.app-container {
+  padding: 20px; /* Padding for the main container */
+}
+.logout-button {
+  background-color:  #136fbe;; /* Red background for logout button */
+  color: white; /* White text */
+  border: none; /* Remove border */
+  padding: 10px 15px; /* Padding for button */
+  cursor: pointer; /* Pointer cursor */
+  border-radius: 4px; /* Rounded corners */
+  transition: background-color 0.3s; /* Smooth background transition */
+}
+
+.logout-button:hover {
+  background-color: #d32f2f; /* Darker red on hover */
+}
+/* ErrorPage.css */
+.error-page {
+  color: red; /* Text color */
+  text-align: center; /* Center the text */
+  margin-top: 50px; /* Add some top margin */
+  font-size: 35px;
+
+}
+
+/* Example CSS for your Quiz App */
+.quiz-title {
+  color: #fff; /* Text color */
+  font-size: 3rem; /* Increase font size */
+  
+  margin: 20px 0; /* Set top/bottom margin to 20px and left/right to 0 */
+}

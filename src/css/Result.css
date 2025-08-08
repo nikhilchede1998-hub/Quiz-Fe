@@ -1,0 +1,77 @@
+.result-container {
+    margin-top: 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    position: relative;
+}
+
+.result-card {
+    border: 2px solid #ccc;
+    border-radius: 8px;
+    padding: 20px;
+    background-color: #232222;
+    text-align: center;
+    max-width: 400px;
+    width: 100%;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+}
+
+h2, h3, h4, h6 {
+    margin: 10px 0;
+}
+
+.score {
+    color: rgb(19, 197, 19); /* Change to your preferred color */
+    font-weight: bold;
+}
+
+.submit-button, .retry-button {
+    background-color: #136fbe; /* Bootstrap primary color */
+    color: white;
+    border: none;
+    border-radius: 4px;
+    padding: 10px 20px;
+    margin: 5px;
+    cursor: pointer;
+}
+
+.submit-button:hover, .retry-button:hover {
+    background-color: #0056b3; /* Darker shade for hover */
+}
+
+.alert {
+    width: 60%;
+    margin: 10px auto;
+    background-color: #d4edda; /* Light green */
+    color: #155724; /* Dark green */
+    padding: 10px;
+    border-radius: 4px;
+}
+
+.result-image {
+    width: 220px;
+    margin: 20px 0;
+}
+
+.logoutres-button {
+    position: absolute; /* Position it absolutely */
+    top: 20px; /* Distance from the top */
+    left: 20px; /* Distance from the left */
+    background-color: #136fbe; /* Optional: change color */
+    color: white; /* Text color */
+    border: none; /* Remove border */
+    border-radius: 4px; /* Rounded corners */
+    padding: 10px 20px; /* Padding */
+    cursor: pointer; /* Pointer on hover */
+    z-index: 1000; /* Ensure it appears above other elements */
+}
+
+.logoutres-button:hover {
+    background-color: #ff1a1a; /* Darker shade for hover */
+}
+.content-container {
+    display: flex; /* Arrange answers and score sections */
+    justify-content: space-between;
+    margin-top: 60px; /* Space for the logout button */
+}

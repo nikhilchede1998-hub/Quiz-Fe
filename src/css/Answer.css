@@ -1,0 +1,64 @@
+.answer-container {
+    margin-top: 20px;
+    max-width: 640px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.accordion {
+    margin-bottom: 10px;
+    border: 1px solid #0c0c0c;
+}
+
+.accordion-summary {
+    padding: 10px;
+    background-color: #131111;
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.accordion-summary.correct {
+    background-color: #232222; /* Light green background for correct answer */
+}
+
+.accordion-summary.incorrect {
+    background-color: #333232; /* Light red background for incorrect answer */
+}
+
+.accordion-details {
+    padding: 10px;
+    background-color: #020202;
+}
+
+.question-image {
+    max-width: 100%;
+    margin: 10px 0;
+}
+
+ul {
+    list-style-type: none;
+    padding: 0;
+}
+
+li.correct {
+    color: green;
+}
+
+li.incorrect {
+    color: red;
+}
+
+.icon {
+    margin-left: 10px; /* Space between question text and icon */
+    font-size: 20px; /* Adjust size of the icons */
+}
+
+.correct {
+    color: green; /* Green check mark */
+}
+
+.incorrect {
+    color: red; /* Red cross mark */
+}
