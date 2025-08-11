@@ -25,38 +25,32 @@ export default function SignUp() {
 
     const [successMessage, setSuccessMessage] = useState('');
 
-
-       useEffect(() => {
-           resetContext()
-       }, [])
+    useEffect(() => {
+        resetContext()
+    }, [])
 
     const register = async (e) => {
         e.preventDefault();
         if (validate()) {
             try {
-                // Prepare the first request model
                 const participantModel = {
-                    
                     Email: values.email,
                     Name: values.name,
                     Score: "",
                     TimeTaken: ""
                 };
 
-                // Prepare the second request model (example)
                 const registerlModel = {
-                    FullName:values.name,
+                    FullName: values.name,
                     Email: values.email,
                     Password: values.password
                 };
 
-                // Call the first API endpoint
                 const participantResponse = await createAPIEndpoint(ENDPOINTS.registerParticipant)
                     .post(participantModel);
 
-                // Call the second API endpoint
                 const additionalResponse = await createAPIEndpoint(ENDPOINTS.registerUser)
-                    .post(registerlModel); // Adjust this endpoint as per your API
+                    .post(registerlModel);
 
                 if (participantResponse.status === 200 && additionalResponse.status === 200) {
                     setContext({ participantId: participantResponse.data.participantId });
@@ -66,7 +60,6 @@ export default function SignUp() {
             } catch (err) {
                 console.error(err);
                 navigate("/error", { state: { error: "Failed to sign-up. Please try again later." } });
-
             }
         }
     };
@@ -81,22 +74,28 @@ export default function SignUp() {
     };
 
     return (
-        <div style={{ 
-            display: 'flex', 
-            justifyContent: 'center', 
-            alignItems: 'center', 
-            height: '100vh', 
-            backgroundColor: '#000' 
+        <div style={{
+            display: 'flex',
+            justifyContent: 'center',
+            alignItems: 'center',
+            height: '100vh',
+            backgroundColor: '#000'
         }}>
-            <div style={{ 
-                backgroundColor: '#404040', 
-                padding: '40px', 
-                borderRadius: '8px', 
-                boxShadow: '0 4px 8px rgba(0, 0, 0, 0.2)', 
-                width: '300px', 
-                textAlign: 'center' 
+            <div style={{
+                backgroundColor: '#404040',
+                padding: '40px',
+                borderRadius: '8px',
+                boxShadow: '0 4px 8px rgba(0, 0, 0, 0.2)',
+                width: '320px',
+                textAlign: 'center',
+                animation: 'fadeIn 0.7s'
             }}>
-                <h3 style={{ color: '#fff' }}>Sign Up</h3>
+                {/* Demo: Add a header */}
+                <h2 style={{ color: '#3949ab', marginBottom: '10px' }}>Create Your Account</h2>
+                {/* Demo: Show required fields summary */}
+                <div style={{ color: '#fff', marginBottom: '18px', fontSize: '0.95rem' }}>
+                    <span style={{ color: '#ffb300' }}>Name, Email, and Password are required.</span>
+                </div>
                 <form noValidate autoComplete="off" onSubmit={register}>
                     <div>
                         <input
@@ -105,7 +104,13 @@ export default function SignUp() {
                             name="name"
                             value={values.name}
                             onChange={handleInputChange}
-                            style={{ marginBottom: '10px', width: '100%', padding: '10px' }}
+                            style={{
+                                marginBottom: '10px',
+                                width: '100%',
+                                padding: '10px',
+                                border: errors.name ? '2px solid #ff5252' : '1px solid #ccc',
+                                borderRadius: '4px'
+                            }}
                             required
                         />
                         {errors.name && <div style={{ color: 'red' }}>{errors.name}</div>}
@@ -117,7 +122,13 @@ export default function SignUp() {
                             name="email"
                             value={values.email}
                             onChange={handleInputChange}
-                            style={{ marginBottom: '10px', width: '100%', padding: '10px' }}
+                            style={{
+                                marginBottom: '10px',
+                                width: '100%',
+                                padding: '10px',
+                                border: errors.email ? '2px solid #ff5252' : '1px solid #ccc',
+                                borderRadius: '4px'
+                            }}
                             required
                         />
                         {errors.email && <div style={{ color: 'red' }}>{errors.email}</div>}
@@ -129,27 +140,42 @@ export default function SignUp() {
                             name="password"
                             value={values.password}
                             onChange={handleInputChange}
-                            style={{ marginBottom: '10px', width: '100%', padding: '10px' }}
+                            style={{
+                                marginBottom: '10px',
+                                width: '100%',
+                                padding: '10px',
+                                border: errors.password ? '2px solid #ff5252' : '1px solid #ccc',
+                                borderRadius: '4px'
+                            }}
                             required
                         />
                         {errors.password && <div style={{ color: 'red' }}>{errors.password}</div>}
                     </div>
                     <div style={{ marginTop: '16px' }}>
-                        <button type="submit" style={{ width: '60%', padding: '8px' }}>
+                        <button type="submit" style={{ width: '60%', padding: '8px', background: '#3949ab', color: '#fff', border: 'none', borderRadius: '4px' }}>
                             Register
                         </button>
                     </div>
                     <div style={{ marginTop: '16px' }}>
-                    <button 
-                    type="button" 
-                    style={{ width: '60%', padding: '8px', marginTop: '10px' }} 
-                    onClick={() => navigate('/login')} // Navigate to the login page
-                >
-                    Back To Login
-                </button>
+                        <button
+                            type="button"
+                            style={{ width: '60%', padding: '8px', marginTop: '10px', background: '#fff', color: '#3949ab', border: '1px solid #3949ab', borderRadius: '4px' }}
+                            onClick={() => navigate('/login')}
+                        >
+                            Back To Login
+                        </button>
                     </div>
                     {successMessage && <div style={{ color: 'green', marginTop: '10px' }}>{successMessage}</div>}
                 </form>
+                {/* Demo: Add simple fade-in animation */}
+                <style>
+                    {`
+                    @keyframes fadeIn {
+                        from { opacity: 0; }
+                        to { opacity: 1; }
+                    }
+                    `}
+                </style>
             </div>
         </div>
     );
